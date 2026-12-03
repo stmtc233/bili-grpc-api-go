@@ -841,6 +841,7 @@ message Mention {
   string title = 1;
   repeated MentionCard cards = 2;
   MentionType mType = 3;
+  MentionCM cm = 4;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/MentionBase.java
@@ -888,6 +889,12 @@ message MentionCardReq {
   repeated string sources = 5;
   string cardIdType = 6;
   repeated string materialIds = 7;
+  bool isCommercialGame = 8;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/MentionCM.java
+message MentionCM {
+  map<string, google.protobuf.Any> cm = 6;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/MentionReq.java
@@ -2364,6 +2371,7 @@ message VideoGame {
   string cardLink = 4;
   string cardTag = 5;
   string cardInfo = 6;
+  bool isCommercialGame = 7;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/VideoLottery.java

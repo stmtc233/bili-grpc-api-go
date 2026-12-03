@@ -824,6 +824,7 @@ message PauseAdBottomComponent {
   int32 autoShowDelay = 6;
   int32 presentStyle = 7;
   int32 enableShowInDetail = 8;
+  PauseAdWatchPlayGuide watchPlayGuide = 9;
 }
 
 // Source: com/bapis/bilibili/ad/v1/PauseAdCommentComponent.java
@@ -990,6 +991,14 @@ message PauseAdRelateVideoItem {
 message PauseAdRelateVideos {
   string moduleTitle = 1;
   repeated PauseAdRelateVideoItem relateVideos = 2;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdWatchPlayGuide.java
+message PauseAdWatchPlayGuide {
+  string backgroundImageUrl = 1;
+  string gifUrl = 3;
+  int32 imageWidth = 4;
+  int32 imageHeight = 5;
 }
 
 // Source: com/bapis/bilibili/ad/v1/PausedDynamicPage.java

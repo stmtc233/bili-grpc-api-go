@@ -2230,6 +2230,7 @@ message SearchSpecialCard {
   RcmdReason rcmdReason = 8;
   ReserveInfo reserveInfo = 9;
   CardLayout cardLayout = 10;
+  ReasonStyle coverBadge = 11;
 }
 
 // Source: com/bapis/bilibili/polymer/app/search/v1/SearchSpecialGuideCard.java
