@@ -182,6 +182,10 @@ message LiveRedPacketReply {
   int64 ut = 4;
   int64 rid = 5;
   int64 cid = 6;
+  int32 ms = 7;
+  int32 offs = 8;
+  int32 otts = 9;
+  int32 cs = 10;
 }
 
 // Source: com/bapis/bilibili/broadcast/message/tv/LiveSkipNotify.java

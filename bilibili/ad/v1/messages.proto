@@ -261,6 +261,7 @@ message AdContentExtraDto {
   PausedDynamicPage endPageDynamicPage = 63;
   bool enableOpenDanmuku = 64;
   bool miniappVideoCoexist = 65;
+  repeated string show3sUrls = 66;
 }
 
 // Source: com/bapis/bilibili/ad/v1/AdCoverDto.java
@@ -939,6 +940,7 @@ message PauseAdLandingPage {
   bool enableSlideReport = 7;
   string universalApp = 8;
   PauseUnderplayerInteractionConfig pauseUnderplayerInteraction = 9;
+  string pageId = 10;
 }
 
 // Source: com/bapis/bilibili/ad/v1/PauseAdLandingPageModule.java
@@ -955,6 +957,7 @@ message PauseAdLandingPageModule {
   PauseAdQualityInfoComponent qualityInfoComponent = 10;
   HeaderVideoComponent headerVideoComponent = 11;
   SummaryComponent summaryComponent = 12;
+  PauseAdQuizComponent quizComponent = 13;
 }
 
 // Source: com/bapis/bilibili/ad/v1/PauseAdProductComponent.java
@@ -979,6 +982,51 @@ message PauseAdQualityInfo {
 message PauseAdQualityInfoComponent {
   string title = 1;
   repeated PauseAdQualityInfo infos = 2;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdQuizAnalysis.java
+message PauseAdQuizAnalysis {
+  string text = 1;
+  google.protobuf.Int32Value durationMs = 2;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdQuizComponent.java
+message PauseAdQuizComponent {
+  string componentId = 1;
+  string title = 2;
+  repeated PauseAdQuizQuestion questions = 3;
+  PauseAdQuizAnalysis analysis = 4;
+  PauseAdQuizReward reward = 5;
+  string buttonText = 6;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdQuizOption.java
+message PauseAdQuizOption {
+  string optionId = 1;
+  string text = 2;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdQuizQuestion.java
+message PauseAdQuizQuestion {
+  string questionId = 1;
+  string title = 2;
+  repeated PauseAdQuizOption options = 3;
+}
+
+// Source: com/bapis/bilibili/ad/v1/PauseAdQuizReward.java
+message PauseAdQuizReward {
+  string title = 1;
+  string subtitle = 2;
+  AdCoverDto icon = 3;
+  string rewardTitle = 4;
+  string rewardSubtitle = 5;
+  repeated string tags = 6;
+  AdCoverDto background = 7;
+  string textColor = 8;
+  AdCoverDto checkIcon = 9;
+  google.protobuf.Int32Value autoJumpSeconds = 10;
+  string buttonBgColorLight = 11;
+  string buttonBgColorDark = 12;
 }
 
 // Source: com/bapis/bilibili/ad/v1/PauseAdRelateVideoItem.java

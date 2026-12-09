@@ -10,6 +10,22 @@ enum MuteReason {
   AdminMute = 1;
 }
 
+enum RequestMessage_ReqCase {
+  REQ_NOT_SET = 0;
+  JOIN = 4;
+  LEAVE = 5;
+  PUB = 6;
+  SUB = 7;
+  UN_SUB = 8;
+  MUTE = 9;
+  MESSAGE = 10;
+  MEMBERS = 11;
+  UN_PUB = 12;
+  UPDATE_SUB = 13;
+  CLIENT_STATS = 14;
+  UPDATE_CODEC = 15;
+}
+
 // Source: com/bapis/bilibili/live/rtc/datachannel/ClientStatsReq.java
 message ClientStatsReq {
   string eventType = 1;
@@ -169,22 +185,6 @@ message RequestMessage {
     ClientStatsReq clientStats = 14;
     UpdateCodecReq updateCodec = 15;
   }
-  enum ReqCase {
-    REQ_NOT_SET = 0;
-    JOIN = 4;
-    LEAVE = 5;
-    PUB = 6;
-    SUB = 7;
-    UN_SUB = 8;
-    MUTE = 9;
-    MESSAGE = 10;
-    MEMBERS = 11;
-    UN_PUB = 12;
-    UPDATE_SUB = 13;
-    CLIENT_STATS = 14;
-    UPDATE_CODEC = 15;
-  }
-
 }
 
 // Source: com/bapis/bilibili/live/rtc/datachannel/ResponseMessage.java

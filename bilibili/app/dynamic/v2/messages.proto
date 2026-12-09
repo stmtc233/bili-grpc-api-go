@@ -404,7 +404,7 @@ enum LinkNodeShowType {
 }
 
 enum LinkNodeType {
-  LINK_NODE_TYPE_INVALID = 0;
+  INVALID = 0;
   VIDEO = 1;
   RESERVE = 2;
   VOTE = 3;
@@ -450,7 +450,7 @@ enum LinkNodeType {
   CONTENT_UP = 44;
   REFERENCE_COMMENT = 45;
   MULTIPLE_RESOURCES = 46;
-  LINK_NODE_TYPE_REFERENCE = 47;
+  REFERENCE = 47;
   TOY = 48;
 }
 
@@ -617,7 +617,7 @@ enum ModuleExtendItem_ExtendCase {
 enum NavigationType {
   COMMON = 0;
   JOINED_OTHER_TRIBEE = 1;
-  NAVIGATION_TYPE_SHARE = 2;
+  SHARE = 2;
   MY_POST = 3;
   INVITE_CODE = 4;
   GAME_STATS = 5;
@@ -661,20 +661,6 @@ enum OpusType {
   OPUS_TYPE_WORD = 3;
   OPUS_TYPE_REPOST = 4;
   OPUS_TYPE_MANGA_EP = 5;
-}
-
-enum Paragraph_ParagraphType {
-  PARAGRAPH_PARAGRAPH_TYPE_INVALID = 0;
-  TEXT = 1;
-  PICTURES = 2;
-  LINE = 3;
-  PARAGRAPH_PARAGRAPH_TYPE_REFERENCE = 4;
-  SORTED_LIST = 5;
-  UNSORTED_LIST = 6;
-  LINK_CARD = 7;
-  CODE = 8;
-  HEADING = 9;
-  TABLE = 10;
 }
 
 enum PaywallStyle {
@@ -773,30 +759,6 @@ enum TFType {
 enum ThreePointAttentionStatus {
   tp_not_attention = 0;
   tp_attention = 1;
-}
-
-enum ThreePointItem_ItemCase {
-  ITEM_NOT_SET = 0;
-  DEFAULT = 2;
-  AUTO_PLAYER = 3;
-  THREE_POINT_ITEM_ITEM_CASE_SHARE = 4;
-  ATTENTION = 5;
-  WAIT = 6;
-  DISLIKE = 7;
-  FAVORITE = 8;
-  TOP = 9;
-  COMMENT = 10;
-  HIDE = 11;
-  TOPIC_IRRELEVANT = 12;
-  DYN_EDIT = 13;
-  COIN = 14;
-  VISIBILITY_CHANGE = 15;
-  TOPIC_TOP = 16;
-  TRANSLATE = 17;
-  REPOST_TRIBEE = 18;
-  TRIBEE_FEATURED = 19;
-  TRIBEE_APPROVED_THREAD = 21;
-  TRIBEE_REJECT_THREAD_SELECTED = 22;
 }
 
 enum ThreePointType {
@@ -4751,7 +4713,7 @@ message PageOffset {
 
 // Source: com/bapis/bilibili/app/dynamic/v2/Paragraph.java
 message Paragraph {
-  int32 paraType = 1;
+  ParagraphType paraType = 1;
   Paragraph_ParagraphFormat paraFormat = 2;
   oneof oneof_0 {
     TextParagraph text = 3;
@@ -4764,12 +4726,12 @@ message Paragraph {
   string jumpUrl = 8;
   enum ContentCase {
     CONTENT_NOT_SET = 0;
-    TEXT = 3;
+    CONTENT_CASE_TEXT = 3;
     PIC = 4;
-    LINE = 5;
-    LINK_CARD = 6;
-    CODE = 7;
-    TABLE = 9;
+    CONTENT_CASE_LINE = 5;
+    CONTENT_CASE_LINK_CARD = 6;
+    CONTENT_CASE_CODE = 7;
+    CONTENT_CASE_TABLE = 9;
   }
 
   enum HeadingType {
@@ -4784,6 +4746,20 @@ message Paragraph {
     MIDDLE = 1;
     RIGHT = 2;
     UNSPECIFIED = 3;
+  }
+
+  enum ParagraphType {
+    INVALID = 0;
+    PARAGRAPH_TYPE_TEXT = 1;
+    PICTURES = 2;
+    PARAGRAPH_TYPE_LINE = 3;
+    REFERENCE = 4;
+    SORTED_LIST = 5;
+    UNSORTED_LIST = 6;
+    PARAGRAPH_TYPE_LINK_CARD = 7;
+    PARAGRAPH_TYPE_CODE = 8;
+    HEADING = 9;
+    PARAGRAPH_TYPE_TABLE = 10;
   }
 
 }
@@ -5554,6 +5530,30 @@ message ThreePointItem {
     ThreePointDefault tribeeRejectThreadSelected = 22;
   }
   bool isAdminOperation = 20;
+  enum ItemCase {
+    ITEM_NOT_SET = 0;
+    DEFAULT = 2;
+    AUTO_PLAYER = 3;
+    SHARE = 4;
+    ATTENTION = 5;
+    WAIT = 6;
+    DISLIKE = 7;
+    FAVORITE = 8;
+    TOP = 9;
+    COMMENT = 10;
+    HIDE = 11;
+    TOPIC_IRRELEVANT = 12;
+    DYN_EDIT = 13;
+    COIN = 14;
+    VISIBILITY_CHANGE = 15;
+    TOPIC_TOP = 16;
+    TRANSLATE = 17;
+    REPOST_TRIBEE = 18;
+    TRIBEE_FEATURED = 19;
+    TRIBEE_APPROVED_THREAD = 21;
+    TRIBEE_REJECT_THREAD_SELECTED = 22;
+  }
+
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ThreePointRepostTribee.java
