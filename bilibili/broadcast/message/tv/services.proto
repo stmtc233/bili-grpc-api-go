@@ -26,6 +26,7 @@ service Tv {
   rpc FeedClientSmart(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.FeedClientSmartNotify);
   rpc LiveBottom(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.LiveBottomConfNotify);
   rpc LiveCommonMsg(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.LiveCommonNotify);
+  rpc LiveRedPacket(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.LiveRedPacketReply);
   rpc LiveSkip(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.LiveSkipNotify);
   rpc LiveStatus(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.LiveStatusNotify);
   rpc MainRedDot(.google.protobuf.Empty) returns (stream .com.bapis.bilibili.broadcast.message.tv.MainRedDotReply);

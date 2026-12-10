@@ -582,6 +582,7 @@ const (
 	Tv_FeedClientSmart_FullMethodName = "/bilibili.broadcast.message.tv.Tv/FeedClientSmart"
 	Tv_LiveBottom_FullMethodName      = "/bilibili.broadcast.message.tv.Tv/LiveBottom"
 	Tv_LiveCommonMsg_FullMethodName   = "/bilibili.broadcast.message.tv.Tv/LiveCommonMsg"
+	Tv_LiveRedPacket_FullMethodName   = "/bilibili.broadcast.message.tv.Tv/LiveRedPacket"
 	Tv_LiveSkip_FullMethodName        = "/bilibili.broadcast.message.tv.Tv/LiveSkip"
 	Tv_LiveStatus_FullMethodName      = "/bilibili.broadcast.message.tv.Tv/LiveStatus"
 	Tv_MainRedDot_FullMethodName      = "/bilibili.broadcast.message.tv.Tv/MainRedDot"
@@ -604,6 +605,7 @@ type TvClient interface {
 	FeedClientSmart(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_FeedClientSmartClient, error)
 	LiveBottom(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveBottomClient, error)
 	LiveCommonMsg(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveCommonMsgClient, error)
+	LiveRedPacket(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveRedPacketClient, error)
 	LiveSkip(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveSkipClient, error)
 	LiveStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveStatusClient, error)
 	MainRedDot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_MainRedDotClient, error)
@@ -816,8 +818,40 @@ func (x *tvLiveCommonMsgClient) Recv() (*LiveCommonNotify, error) {
 	return m, nil
 }
 
+func (c *tvClient) LiveRedPacket(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveRedPacketClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[6], Tv_LiveRedPacket_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &tvLiveRedPacketClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type Tv_LiveRedPacketClient interface {
+	Recv() (*LiveRedPacketReply, error)
+	grpc.ClientStream
+}
+
+type tvLiveRedPacketClient struct {
+	grpc.ClientStream
+}
+
+func (x *tvLiveRedPacketClient) Recv() (*LiveRedPacketReply, error) {
+	m := new(LiveRedPacketReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
 func (c *tvClient) LiveSkip(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveSkipClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[6], Tv_LiveSkip_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[7], Tv_LiveSkip_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -849,7 +883,7 @@ func (x *tvLiveSkipClient) Recv() (*LiveSkipNotify, error) {
 }
 
 func (c *tvClient) LiveStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_LiveStatusClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[7], Tv_LiveStatus_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[8], Tv_LiveStatus_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -881,7 +915,7 @@ func (x *tvLiveStatusClient) Recv() (*LiveStatusNotify, error) {
 }
 
 func (c *tvClient) MainRedDot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_MainRedDotClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[8], Tv_MainRedDot_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[9], Tv_MainRedDot_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -913,7 +947,7 @@ func (x *tvMainRedDotClient) Recv() (*MainRedDotReply, error) {
 }
 
 func (c *tvClient) NotifyPop(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_NotifyPopClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[9], Tv_NotifyPop_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[10], Tv_NotifyPop_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -945,7 +979,7 @@ func (x *tvNotifyPopClient) Recv() (*NotifyPopReply, error) {
 }
 
 func (c *tvClient) OgvPayOrder(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_OgvPayOrderClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[10], Tv_OgvPayOrder_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[11], Tv_OgvPayOrder_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -977,7 +1011,7 @@ func (x *tvOgvPayOrderClient) Recv() (*OgvPayOrderReply, error) {
 }
 
 func (c *tvClient) Proj(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_ProjClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[11], Tv_Proj_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[12], Tv_Proj_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1009,7 +1043,7 @@ func (x *tvProjClient) Recv() (*ProjReply, error) {
 }
 
 func (c *tvClient) ProjCore(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_ProjCoreClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[12], Tv_ProjCore_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[13], Tv_ProjCore_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1041,7 +1075,7 @@ func (x *tvProjCoreClient) Recv() (*ProjReply, error) {
 }
 
 func (c *tvClient) ProjLiveEvent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_ProjLiveEventClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[13], Tv_ProjLiveEvent_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[14], Tv_ProjLiveEvent_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1073,7 +1107,7 @@ func (x *tvProjLiveEventClient) Recv() (*ProjLiveEventNotify, error) {
 }
 
 func (c *tvClient) Publicity(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_PublicityClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[14], Tv_Publicity_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[15], Tv_Publicity_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1105,7 +1139,7 @@ func (x *tvPublicityClient) Recv() (*PublicityNotify, error) {
 }
 
 func (c *tvClient) ViewerNumMsg(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (Tv_ViewerNumMsgClient, error) {
-	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[15], Tv_ViewerNumMsg_FullMethodName, opts...)
+	stream, err := c.cc.NewStream(ctx, &Tv_ServiceDesc.Streams[16], Tv_ViewerNumMsg_FullMethodName, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1146,6 +1180,7 @@ type TvServer interface {
 	FeedClientSmart(*emptypb.Empty, Tv_FeedClientSmartServer) error
 	LiveBottom(*emptypb.Empty, Tv_LiveBottomServer) error
 	LiveCommonMsg(*emptypb.Empty, Tv_LiveCommonMsgServer) error
+	LiveRedPacket(*emptypb.Empty, Tv_LiveRedPacketServer) error
 	LiveSkip(*emptypb.Empty, Tv_LiveSkipServer) error
 	LiveStatus(*emptypb.Empty, Tv_LiveStatusServer) error
 	MainRedDot(*emptypb.Empty, Tv_MainRedDotServer) error
@@ -1180,6 +1215,9 @@ func (UnimplementedTvServer) LiveBottom(*emptypb.Empty, Tv_LiveBottomServer) err
 }
 func (UnimplementedTvServer) LiveCommonMsg(*emptypb.Empty, Tv_LiveCommonMsgServer) error {
 	return status.Errorf(codes.Unimplemented, "method LiveCommonMsg not implemented")
+}
+func (UnimplementedTvServer) LiveRedPacket(*emptypb.Empty, Tv_LiveRedPacketServer) error {
+	return status.Errorf(codes.Unimplemented, "method LiveRedPacket not implemented")
 }
 func (UnimplementedTvServer) LiveSkip(*emptypb.Empty, Tv_LiveSkipServer) error {
 	return status.Errorf(codes.Unimplemented, "method LiveSkip not implemented")
@@ -1347,6 +1385,27 @@ type tvLiveCommonMsgServer struct {
 }
 
 func (x *tvLiveCommonMsgServer) Send(m *LiveCommonNotify) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _Tv_LiveRedPacket_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(emptypb.Empty)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(TvServer).LiveRedPacket(m, &tvLiveRedPacketServer{stream})
+}
+
+type Tv_LiveRedPacketServer interface {
+	Send(*LiveRedPacketReply) error
+	grpc.ServerStream
+}
+
+type tvLiveRedPacketServer struct {
+	grpc.ServerStream
+}
+
+func (x *tvLiveRedPacketServer) Send(m *LiveRedPacketReply) error {
 	return x.ServerStream.SendMsg(m)
 }
 
@@ -1596,6 +1655,11 @@ var Tv_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "LiveCommonMsg",
 			Handler:       _Tv_LiveCommonMsg_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "LiveRedPacket",
+			Handler:       _Tv_LiveRedPacket_Handler,
 			ServerStreams: true,
 		},
 		{
