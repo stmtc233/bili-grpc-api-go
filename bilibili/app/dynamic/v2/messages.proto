@@ -405,13 +405,13 @@ enum LinkNodeShowType {
 
 enum LinkNodeType {
   INVALID = 0;
-  VIDEO = 1;
+  LINK_NODE_TYPE_VIDEO = 1;
   RESERVE = 2;
-  VOTE = 3;
-  LIVE = 4;
+  LINK_NODE_TYPE_VOTE = 3;
+  LINK_NODE_TYPE_LIVE = 4;
   LOTTERY = 5;
   MATCH = 6;
-  GOODS = 7;
+  LINK_NODE_TYPE_GOODS = 7;
   OGV_SS = 8;
   OGV_EP = 9;
   MANGA = 10;
@@ -419,7 +419,7 @@ enum LinkNodeType {
   VIDEO_TS = 12;
   AT = 13;
   HASH_TAG = 14;
-  ARTICLE = 15;
+  LINK_NODE_TYPE_ARTICLE = 15;
   URL = 16;
   MAIL = 17;
   LBS = 18;
@@ -433,7 +433,7 @@ enum LinkNodeType {
   MEMBER_GOODS = 26;
   OPENMALL_UP_ITEMS = 27;
   SEARCH = 28;
-  MUSIC = 29;
+  LINK_NODE_TYPE_MUSIC = 29;
   GPT_RCMD_QUESTION = 30;
   MEMBER_TICKET = 31;
   REPOST_PIC_URL = 32;
@@ -449,9 +449,9 @@ enum LinkNodeType {
   IM_PUSH_INFO_MORE = 43;
   CONTENT_UP = 44;
   REFERENCE_COMMENT = 45;
-  MULTIPLE_RESOURCES = 46;
+  LINK_NODE_TYPE_MULTIPLE_RESOURCES = 46;
   REFERENCE = 47;
-  TOY = 48;
+  LINK_NODE_TYPE_TOY = 48;
 }
 
 enum LiveState {
@@ -569,6 +569,27 @@ enum Module_ModuleItemCase {
   MODULE_PAYWALL = 48;
 }
 
+enum ModuleAdditional_ItemCase {
+  MODULE_ADDITIONAL_ITEM_CASE_ITEM_NOT_SET = 0;
+  PGC = 2;
+  MODULE_ADDITIONAL_ITEM_CASE_GOODS = 3;
+  MODULE_ADDITIONAL_ITEM_CASE_VOTE = 4;
+  MODULE_ADDITIONAL_ITEM_CASE_COMMON = 5;
+  ESPORT = 6;
+  VOTE2 = 8;
+  UGC = 9;
+  UP = 10;
+  MODULE_ADDITIONAL_ITEM_CASE_ARTICLE = 12;
+  MODULE_ADDITIONAL_ITEM_CASE_LIVE = 13;
+  MODULE_ADDITIONAL_ITEM_CASE_MUSIC = 14;
+  OPUS = 15;
+  MODULE_ADDITIONAL_ITEM_CASE_VIDEO = 16;
+  MODULE_ADDITIONAL_ITEM_CASE_COMMENT = 17;
+  CONTENTUP = 18;
+  MODULE_ADDITIONAL_ITEM_CASE_MULTIPLE_RESOURCES = 19;
+  MODULE_ADDITIONAL_ITEM_CASE_TOY = 20;
+}
+
 enum ModuleAuthorBadgeType {
   module_author_badge_type_none = 0;
   module_author_badge_type_threePoint = 1;
@@ -604,20 +625,10 @@ enum ModuleDynamicType {
   mdl_dyn_share_charging_qa = 19;
 }
 
-enum ModuleExtendItem_ExtendCase {
-  EXTEND_NOT_SET = 0;
-  EXT_INFO_TOPIC = 2;
-  EXT_INFO_LBS = 3;
-  EXT_INFO_HOT = 4;
-  EXT_INFO_GAME = 5;
-  EXT_INFO_COMMON = 6;
-  EXT_INFO_OGV = 7;
-}
-
 enum NavigationType {
-  COMMON = 0;
+  NAVIGATION_TYPE_COMMON = 0;
   JOINED_OTHER_TRIBEE = 1;
-  SHARE = 2;
+  NAVIGATION_TYPE_SHARE = 2;
   MY_POST = 3;
   INVITE_CODE = 4;
   GAME_STATS = 5;
@@ -759,6 +770,30 @@ enum TFType {
 enum ThreePointAttentionStatus {
   tp_not_attention = 0;
   tp_attention = 1;
+}
+
+enum ThreePointItem_ItemCase {
+  THREE_POINT_ITEM_ITEM_CASE_ITEM_NOT_SET = 0;
+  DEFAULT = 2;
+  AUTO_PLAYER = 3;
+  THREE_POINT_ITEM_ITEM_CASE_SHARE = 4;
+  ATTENTION = 5;
+  WAIT = 6;
+  DISLIKE = 7;
+  FAVORITE = 8;
+  TOP = 9;
+  THREE_POINT_ITEM_ITEM_CASE_COMMENT = 10;
+  HIDE = 11;
+  TOPIC_IRRELEVANT = 12;
+  DYN_EDIT = 13;
+  COIN = 14;
+  VISIBILITY_CHANGE = 15;
+  TOPIC_TOP = 16;
+  TRANSLATE = 17;
+  REPOST_TRIBEE = 18;
+  TRIBEE_FEATURED = 19;
+  TRIBEE_APPROVED_THREAD = 21;
+  TRIBEE_REJECT_THREAD_SELECTED = 22;
 }
 
 enum ThreePointType {
@@ -1820,6 +1855,114 @@ message CmtShowItem {
   string comment = 4;
 }
 
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildAction.java
+message CobuildAction {
+  int32 kind = 1;
+  string label = 2;
+  string uri = 3;
+  int64 grantId = 4;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildAwardDetailReq.java
+message CobuildAwardDetailReq {
+  string activityId = 1;
+  string tribeeId = 2;
+  string grantId = 3;
+  string targetUid = 4;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildAwardDetailResp.java
+message CobuildAwardDetailResp {
+  string grantId = 1;
+  string targetUid = 2;
+  int32 kind = 3;
+  string tier = 4;
+  int64 grantedAt = 5;
+  bool active = 6;
+  bool isSelf = 7;
+  int64 expiresAt = 8;
+  string renewalHint = 9;
+  repeated CobuildAction actions = 10;
+  CobuildCertificate certificate = 11;
+  TribeeIdentityBadge identityBadge = 12;
+  CobuildNoticeCopy noticeCopy = 13;
+  string avatarUrl = 14;
+  string tribeeAvatar = 15;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildBadge.java
+message CobuildBadge {
+  string grantId = 1;
+  string activityId = 2;
+  string tribeeId = 3;
+  string targetUid = 4;
+  string iconUrl = 5;
+  CobuildAction detailAction = 6;
+  string label = 7;
+  int64 validUntil = 8;
+  TribeeIdentityBadge identityBadge = 9;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildCertificate.java
+message CobuildCertificate {
+  string nickname = 1;
+  string siteName = 2;
+  string siteNumber = 3;
+  uint64 postCount = 4;
+  uint64 commentCount = 5;
+  uint64 driveCount = 6;
+  string templateVersion = 7;
+  string assetUri = 8;
+  string statStartDay = 9;
+  string statEndDay = 10;
+  uint32 rankNo = 11;
+  uint32 renderMode = 12;
+  TribeeIdentityBadge identityBadge = 13;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildColor.java
+message CobuildColor {
+  string light = 1;
+  string dark = 2;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildEntryStyle.java
+message CobuildEntryStyle {
+  CobuildColor cardBg = 1;
+  CobuildColor titleColor = 2;
+  CobuildColor descColor = 3;
+  CobuildColor tagBg = 4;
+  CobuildColor tagTextColor = 5;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildNoticeAckReq.java
+message CobuildNoticeAckReq {
+  string activityId = 1;
+  string tribeeId = 2;
+  string grantId = 3;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildNoticeAckResp.java
+message CobuildNoticeAckResp {
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildNoticeCopy.java
+message CobuildNoticeCopy {
+  string title = 1;
+  string wearTitle = 2;
+  string wearDescription = 3;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/CobuildRewardNotice.java
+message CobuildRewardNotice {
+  string activityId = 1;
+  string tribeeId = 2;
+  string grantId = 3;
+  string title = 4;
+  string description = 5;
+  repeated CobuildAction actions = 6;
+}
+
 // Source: com/bapis/bilibili/app/dynamic/v2/CodeParagraph.java
 message CodeParagraph {
   string codeLang = 1;
@@ -1909,6 +2052,7 @@ message Config {
 // Source: com/bapis/bilibili/app/dynamic/v2/ConfirmTribeeCreatorIdentityPopupReq.java
 message ConfirmTribeeCreatorIdentityPopupReq {
   int64 tribeeId = 1;
+  int64 grantId = 2;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ConfirmTribeeCreatorIdentityPopupResp.java
@@ -3731,27 +3875,6 @@ message ModuleAdditional {
   }
   int64 rid = 7;
   bool needWriteCalender = 11;
-  enum ItemCase {
-    ITEM_NOT_SET = 0;
-    PGC = 2;
-    GOODS = 3;
-    VOTE = 4;
-    COMMON = 5;
-    ESPORT = 6;
-    VOTE2 = 8;
-    UGC = 9;
-    UP = 10;
-    ARTICLE = 12;
-    LIVE = 13;
-    MUSIC = 14;
-    OPUS = 15;
-    VIDEO = 16;
-    COMMENT = 17;
-    CONTENTUP = 18;
-    MULTIPLE_RESOURCES = 19;
-    TOY = 20;
-  }
-
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ModuleAuthor.java
@@ -3776,6 +3899,7 @@ message ModuleAuthor {
   OneLineText handlePtimeText = 18;
   repeated TribeeIdentityBadge identityBadges = 19;
   map<string, string> report = 20;
+  CobuildBadge cobuildBadge = 21;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ModuleAuthorBadgeButton.java
@@ -4006,6 +4130,16 @@ message ModuleExtendItem {
     ExtInfoCommon extInfoCommon = 6;
     ExtInfoOGV extInfoOgv = 7;
   }
+  enum ExtendCase {
+    EXTEND_NOT_SET = 0;
+    EXT_INFO_TOPIC = 2;
+    EXT_INFO_LBS = 3;
+    EXT_INFO_HOT = 4;
+    EXT_INFO_GAME = 5;
+    EXT_INFO_COMMON = 6;
+    EXT_INFO_OGV = 7;
+  }
+
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ModuleFold.java
@@ -5530,30 +5664,6 @@ message ThreePointItem {
     ThreePointDefault tribeeRejectThreadSelected = 22;
   }
   bool isAdminOperation = 20;
-  enum ItemCase {
-    ITEM_NOT_SET = 0;
-    DEFAULT = 2;
-    AUTO_PLAYER = 3;
-    SHARE = 4;
-    ATTENTION = 5;
-    WAIT = 6;
-    DISLIKE = 7;
-    FAVORITE = 8;
-    TOP = 9;
-    COMMENT = 10;
-    HIDE = 11;
-    TOPIC_IRRELEVANT = 12;
-    DYN_EDIT = 13;
-    COIN = 14;
-    VISIBILITY_CHANGE = 15;
-    TOPIC_TOP = 16;
-    TRANSLATE = 17;
-    REPOST_TRIBEE = 18;
-    TRIBEE_FEATURED = 19;
-    TRIBEE_APPROVED_THREAD = 21;
-    TRIBEE_REJECT_THREAD_SELECTED = 22;
-  }
-
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/ThreePointRepostTribee.java
@@ -5833,6 +5943,25 @@ message TraceParam {
   int64 moduleId = 2;
 }
 
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeActivityArea.java
+message TribeeActivityArea {
+  repeated TribeeActivityEntry entries = 1;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeActivityEntry.java
+message TribeeActivityEntry {
+  string id = 1;
+  string iconUrl = 2;
+  string title = 3;
+  string typeText = 4;
+  string desc = 5;
+  string jumpUri = 6;
+  bool highlighted = 7;
+  int32 entryType = 8;
+  CobuildEntryStyle style = 9;
+  map<string, string> report = 10;
+}
+
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeAdminItem.java
 message TribeeAdminItem {
   int64 mid = 1;
@@ -5870,6 +5999,7 @@ message TribeeBaseInfo {
   string rulesUrl = 9;
   TribeeCreatorIdentityPopup creatorIdentityPopup = 10;
   TribeeProfileEntry profileEntry = 11;
+  TribeeSkin skin = 12;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeCategory.java
@@ -5882,6 +6012,7 @@ message TribeeCategory {
   string icon = 6;
   bool showEntryApplyStatusFilter = 7;
   repeated TribeeEntryApplyStatusFilterItem entryApplyStatusFilterItems = 8;
+  TribeeActivityArea activityArea = 9;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeCategoryInfo.java
@@ -5910,11 +6041,14 @@ message TribeeCreatorIdentityBadge {
   string rightIcon = 8;
   int32 settlementCycle = 9;
   string periodId = 10;
+  TribeeHonorActivityCard activityCard = 11;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeCreatorIdentityPopup.java
 message TribeeCreatorIdentityPopup {
   TribeeIdentityBadge identityBadge = 2;
+  int64 grantId = 3;
+  string popupUrl = 4;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeDesc.java
@@ -5963,6 +6097,7 @@ message TribeeDynAllResp {
   TribeeContent content = 4;
   TribeeCategoryInfo category = 5;
   TribeeSortInfo sortInfo = 6;
+  CobuildRewardNotice rewardNotice = 7;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeDynCover.java
@@ -6004,6 +6139,20 @@ message TribeeExtInfo {
   string faceIcon = 4;
 }
 
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeGradient.java
+message TribeeGradient {
+  double angleDeg = 1;
+  repeated TribeeGradientStop light = 2;
+  repeated TribeeGradientStop dark = 3;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeGradientStop.java
+message TribeeGradientStop {
+  double offset = 1;
+  string color = 2;
+  double opacity = 3;
+}
+
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeHeadInfo.java
 message TribeeHeadInfo {
   int64 id = 1;
@@ -6015,6 +6164,35 @@ message TribeeHeadInfo {
   string categoryUri = 7;
   string dynCountText = 8;
   string latestTimeText = 9;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeHonorActivityCard.java
+message TribeeHonorActivityCard {
+  int64 ownerUid = 1;
+  string imageUrl = 2;
+  string description = 3;
+  string actionText = 4;
+  string jumpUri = 5;
+  string ownerActionText = 6;
+  string ownerJumpUri = 7;
+  string ownerBottomText = 8;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeHonorDecoration.java
+message TribeeHonorDecoration {
+  string leftIcon = 1;
+  string rightIcon = 2;
+  TribeeGradient gradient = 3;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeHonorDetail.java
+message TribeeHonorDetail {
+  string imageUrl = 1;
+  string title = 2;
+  string obtainedText = 3;
+  CobuildAction conditionAction = 4;
+  string bottomText = 5;
+  TribeeHonorDecoration decoration = 6;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeIdentityBadge.java
@@ -6030,6 +6208,8 @@ message TribeeIdentityBadge {
     TribeeCreatorIdentityBadge creator = 8;
   }
   map<string, string> report = 9;
+  TribeeIdentityBadge_Color borderColor = 10;
+  TribeeIdentityPopup popup = 11;
   enum DetailCase {
     DETAIL_NOT_SET = 0;
     CREATOR = 8;
@@ -6041,6 +6221,26 @@ message TribeeIdentityBadge {
 message TribeeIdentityBadge_Color {
   string light = 1;
   string dark = 2;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeIdentityPopup.java
+message TribeeIdentityPopup {
+  string kind = 1;
+  string userAvatarUrl = 2;
+  string userName = 3;
+  string userSubtitle = 4;
+  repeated TribeeIdentityStat stats = 5;
+  TribeeHonorDetail honor = 6;
+  TribeePopupStyle style = 7;
+  string targetUid = 8;
+  TribeeIdentityBadge nameBadge = 9;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeIdentityStat.java
+message TribeeIdentityStat {
+  string key = 1;
+  string label = 2;
+  string value = 3;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeInteraction.java
@@ -6155,6 +6355,20 @@ message TribeeNotificationBar {
   Color buttonBgColor = 10;
   Color buttonTextColor = 11;
   bool showClose = 12;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeePopupStyle.java
+message TribeePopupStyle {
+  TribeeIdentityBadge_Color backgroundColor = 1;
+  TribeeIdentityBadge_Color primaryTextColor = 2;
+  TribeeIdentityBadge_Color secondaryTextColor = 3;
+  TribeeIdentityBadge_Color statsBgColor = 4;
+  TribeeIdentityBadge_Color statsValueColor = 5;
+  TribeeIdentityBadge_Color statsLabelColor = 6;
+  TribeeIdentityBadge_Color dividerColor = 7;
+  TribeeIdentityBadge_Color conditionBgColor = 8;
+  TribeeIdentityBadge_Color conditionTextColor = 9;
+  TribeeIdentityBadge_Color footerTextColor = 10;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeProfileEntry.java
@@ -6370,6 +6584,12 @@ message TribeeSendInviteCodeOptionsResp_TribeeSelectItem {
   int64 codeCount = 5;
   string tipsSend = 6;
   string tipsUsed = 7;
+}
+
+// Source: com/bapis/bilibili/app/dynamic/v2/TribeeSkin.java
+message TribeeSkin {
+  string headerUrl = 1;
+  TribeeTheme theme = 2;
 }
 
 // Source: com/bapis/bilibili/app/dynamic/v2/TribeeSortInfo.java

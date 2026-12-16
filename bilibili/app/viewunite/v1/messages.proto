@@ -191,6 +191,15 @@ message ArcRefreshReq {
   UnionType type = 3;
 }
 
+// Source: com/bapis/bilibili/app/viewunite/v1/AskbEntry.java
+message AskbEntry {
+  string icon = 1;
+  string mainText = 2;
+  string actionText = 3;
+  string link = 4;
+  map<string, string> report = 5;
+}
+
 // Source: com/bapis/bilibili/app/viewunite/v1/AsyncModule.java
 message AsyncModule {
   repeated com.bapis.bilibili.app.viewunite.common.Module modules = 1;
@@ -442,6 +451,7 @@ message Immersion {
 message IntroductionTab {
   string title = 1;
   repeated com.bapis.bilibili.app.viewunite.common.Module modules = 2;
+  AskbEntry askbEntry = 3;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/v1/LikeConfig.java

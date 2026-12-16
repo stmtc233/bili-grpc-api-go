@@ -173,6 +173,13 @@ enum TribeeProspectPublicProgress {
   TRIBEE_PROSPECT_PUBLIC_PROGRESS_OPENED = 3;
 }
 
+enum TribeeSkinStatus {
+  TRIBEE_SKIN_STATUS_UNKNOWN = 0;
+  TRIBEE_SKIN_STATUS_PENDING = 1;
+  TRIBEE_SKIN_STATUS_ACTIVE = 2;
+  TRIBEE_SKIN_STATUS_EXPIRED = 3;
+}
+
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AcceptTribeeStaffRecruitOfferReq.java
 message AcceptTribeeStaffRecruitOfferReq {
   int64 tribeeId = 1;
@@ -280,6 +287,22 @@ message AdminCreateTribeeCategoryRsp {
   int64 categoryId = 1;
 }
 
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminCreateTribeeSkinReq.java
+message AdminCreateTribeeSkinReq {
+  int64 tribeeId = 1;
+  int64 startTime = 2;
+  int64 endTime = 3;
+  string webHeaderUrl = 4;
+  string webBackgroundUrl = 5;
+  string webDecorationUrl = 6;
+  string appHeaderUrl = 7;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminCreateTribeeSkinRsp.java
+message AdminCreateTribeeSkinRsp {
+  int64 id = 1;
+}
+
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminDeleteTribeeAdminReq.java
 message AdminDeleteTribeeAdminReq {
   int64 tribeeId = 1;
@@ -301,6 +324,16 @@ message AdminDeleteTribeeCategoryReq {
 message AdminDeleteTribeeCategoryRsp {
 }
 
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminDeleteTribeeSkinReq.java
+message AdminDeleteTribeeSkinReq {
+  int64 tribeeId = 1;
+  int64 id = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminDeleteTribeeSkinRsp.java
+message AdminDeleteTribeeSkinRsp {
+}
+
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminGetTribeeMemberTitleReq.java
 message AdminGetTribeeMemberTitleReq {
   int64 tribeeId = 1;
@@ -309,6 +342,18 @@ message AdminGetTribeeMemberTitleReq {
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminGetTribeeMemberTitleRsp.java
 message AdminGetTribeeMemberTitleRsp {
   TribeeMemberTitleState state = 1;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminGetTribeeSkinAppThemeReq.java
+message AdminGetTribeeSkinAppThemeReq {
+  int64 tribeeId = 1;
+  string appHeaderUrl = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminGetTribeeSkinAppThemeRsp.java
+message AdminGetTribeeSkinAppThemeRsp {
+  string appThemeColor = 1;
+  string appThemeTextColor = 2;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminListTribeeAuditsReq.java
@@ -334,6 +379,18 @@ message AdminListTribeeMemberTitleRecordsRsp {
   repeated TribeeMemberTitleRecord records = 1;
   string nextCursor = 2;
   bool hasMore = 3;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminListTribeeSkinsReq.java
+message AdminListTribeeSkinsReq {
+  int64 tribeeId = 1;
+  int32 pn = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminListTribeeSkinsRsp.java
+message AdminListTribeeSkinsRsp {
+  repeated TribeeSkin skins = 1;
+  int64 total = 2;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminReviewTribeeAuditReq.java
@@ -469,6 +526,22 @@ message AdminUpdateTribeeInfoReq {
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminUpdateTribeeInfoRsp.java
 message AdminUpdateTribeeInfoRsp {
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminUpdateTribeeSkinReq.java
+message AdminUpdateTribeeSkinReq {
+  int64 tribeeId = 1;
+  int64 id = 2;
+  int64 startTime = 3;
+  int64 endTime = 4;
+  string webHeaderUrl = 5;
+  string webBackgroundUrl = 6;
+  string webDecorationUrl = 7;
+  string appHeaderUrl = 8;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminUpdateTribeeSkinRsp.java
+message AdminUpdateTribeeSkinRsp {
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/ApproveTribeeCreatorCandidatesReq.java
@@ -1777,6 +1850,18 @@ message TribeeProspectPublicItem {
 message TribeeSelection {
   int64 tribeeId = 1;
   int64 categoryId = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/TribeeSkin.java
+message TribeeSkin {
+  int64 id = 1;
+  int64 startTime = 2;
+  int64 endTime = 3;
+  string webHeaderUrl = 4;
+  string webBackgroundUrl = 5;
+  string webDecorationUrl = 6;
+  string appHeaderUrl = 7;
+  TribeeSkinStatus status = 8;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/UpdateRecTribeeReq.java

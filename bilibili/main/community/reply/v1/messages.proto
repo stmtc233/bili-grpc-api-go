@@ -729,6 +729,7 @@ message MemberV2_Senior {
 message MemberV2_Tribee {
   MemberV2_Tribee_Base base = 1;
   MemberV2_Tribee_Creator creator = 2;
+  com.bapis.bilibili.app.dynamic.v2.CobuildBadge cobuildBadge = 3;
 }
 
 // Source: com/bapis/bilibili/main/community/reply/v1/MemberV2.java
@@ -738,6 +739,9 @@ message MemberV2_Tribee_Base {
   ThemeColor backgroundColor = 3;
   ThemeColor textColor = 4;
   ThemeColor iconTintColor = 5;
+  ThemeColor borderColor = 6;
+  com.bapis.bilibili.app.dynamic.v2.TribeeIdentityPopup popup = 7;
+  map<string, string> report = 8;
 }
 
 // Source: com/bapis/bilibili/main/community/reply/v1/MemberV2.java
@@ -751,6 +755,11 @@ message MemberV2_Tribee_Creator {
   string bottomText = 7;
   string leftIcon = 8;
   string rightIcon = 9;
+  TribeeHonorActivityCard activityCard = 10;
+  MemberV2_Tribee_Base displayBadge = 11;
+  bool hideBaseBadge = 12;
+  com.bapis.bilibili.app.dynamic.v2.TribeeIdentityPopup popup = 13;
+  map<string, string> report = 14;
 }
 
 // Source: com/bapis/bilibili/main/community/reply/v1/MemberV2.java
@@ -1645,6 +1654,18 @@ message TranslateReplyReq {
 // Source: com/bapis/bilibili/main/community/reply/v1/TranslateReplyResp.java
 message TranslateReplyResp {
   map<int64, ReplyInfo> translatedReplies = 1;
+}
+
+// Source: com/bapis/bilibili/main/community/reply/v1/TribeeHonorActivityCard.java
+message TribeeHonorActivityCard {
+  int64 ownerUid = 1;
+  string imageUrl = 2;
+  string description = 3;
+  string actionText = 4;
+  string jumpUri = 5;
+  string ownerActionText = 6;
+  string ownerJumpUri = 7;
+  string ownerBottomText = 8;
 }
 
 // Source: com/bapis/bilibili/main/community/reply/v1/UGCVideoSearchItem.java
