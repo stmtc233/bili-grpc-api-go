@@ -262,6 +262,7 @@ message AdContentExtraDto {
   bool enableOpenDanmuku = 64;
   bool miniappVideoCoexist = 65;
   repeated string show3sUrls = 66;
+  repeated AdditionalAdDto additionalAds = 67;
 }
 
 // Source: com/bapis/bilibili/ad/v1/AdCoverDto.java
@@ -273,6 +274,14 @@ message AdCoverDto {
   int32 imageHeight = 5;
   int32 imageWidth = 6;
   string nightUrl = 7;
+}
+
+// Source: com/bapis/bilibili/ad/v1/AdditionalAdDto.java
+message AdditionalAdDto {
+  string adCb = 1;
+  repeated string showUrls = 2;
+  repeated string show1sUrls = 3;
+  repeated string show3sUrls = 4;
 }
 
 // Source: com/bapis/bilibili/ad/v1/AdDto.java

@@ -547,6 +547,13 @@ message CellFluid {
   string topTextColor = 3;
 }
 
+// Source: com/bapis/bilibili/app/viewunite/common/ChapterBackground.java
+message ChapterBackground {
+  int64 chapterId = 1;
+  repeated int64 episodeIds = 2;
+  EpBgInfo bgInfo = 3;
+}
+
 // Source: com/bapis/bilibili/app/viewunite/common/CharacterGroup.java
 message CharacterGroup {
   string title = 1;
@@ -647,6 +654,7 @@ message DescV2 {
   int64 rid = 4;
   bool needHighlight = 5;
   map<string, string> report = 6;
+  map<string, RichLink> richLink = 7;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/Dimension.java
@@ -815,6 +823,46 @@ message LikeExtend {
   string likeAnimation = 2;
   PlayerAnimation playerAnimation = 3;
   ActivityResource resource = 4;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/ListenEpisode.java
+message ListenEpisode {
+  int64 id = 1;
+  int64 aid = 2;
+  int64 cid = 3;
+  string title = 4;
+  string cover = 5;
+  string coverRightText = 6;
+  Page page = 7;
+  StatInfo vt = 8;
+  StatInfo danmaku = 9;
+  BadgeInfo badge = 10;
+  repeated Page pages = 11;
+  bool supportListen = 12;
+  int64 duration = 13;
+  Author author = 14;
+  com.bapis.bilibili.playershared.BizType bizType = 15;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/ListenSeasons.java
+message ListenSeasons {
+  int64 id = 1;
+  string title = 2;
+  string cover = 3;
+  string supernatantTitle = 4;
+  repeated ListenSection section = 5;
+  string unionTitle = 6;
+  SeasonHead head = 7;
+  int64 epCount = 8;
+  string seasonTitle = 10;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/ListenSection.java
+message ListenSection {
+  int64 id = 1;
+  string title = 2;
+  int64 type = 3;
+  repeated ListenEpisode episodes = 4;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/Live.java
@@ -1923,6 +1971,15 @@ message ReserveCalendarInfo {
   string businessId = 5;
 }
 
+// Source: com/bapis/bilibili/app/viewunite/common/RichLink.java
+message RichLink {
+  string icon = 1;
+  string iconNight = 2;
+  string title = 3;
+  string uri = 4;
+  map<string, string> report = 5;
+}
+
 // Source: com/bapis/bilibili/app/viewunite/common/Rights.java
 message Rights {
   int32 allowDownload = 1;
@@ -1971,6 +2028,7 @@ message SectionData {
   map<string, string> report = 14;
   EpBgInfo bgInfo = 15;
   TranslationInfo translationInfo = 16;
+  repeated ChapterBackground chapterBackgrounds = 17;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/SerialSeason.java

@@ -25,6 +25,13 @@ enum ButtonAction {
   BUTTON_ACTION_CANCEL = 1;
 }
 
+enum CacheArcState {
+  ARC_STATE_NORMAL = 0;
+  ARC_STATE_OFFLINE = 1;
+  ARC_STATE_UP_DELETED = 2;
+  ARC_STATE_ONLY_SELF = 3;
+}
+
 enum CacheCode {
   PLAY = 0;
   UPOWERSTATE_INACTIVE = 100;
@@ -64,6 +71,14 @@ enum MaterialBizType {
 enum MaterialSource {
   DEFAULT = 0;
   BIJIAN = 1;
+}
+
+enum MediaCategory {
+  MEDIA_CATEGORY_DEFAULT = 0;
+  MEDIA_CATEGORY_LATELY = 1;
+  MEDIA_CATEGORY_COLLECT = 2;
+  MEDIA_CATEGORY_SEASON = 3;
+  MEDIA_CATEGORY_WATCH_LATER = 4;
 }
 
 enum PageCategory {
@@ -274,6 +289,7 @@ message ButtonInfo {
 // Source: com/bapis/bilibili/app/viewunite/v1/CacheArcRights.java
 message CacheArcRights {
   bool isChargingPay = 1;
+  CacheArcState arcState = 2;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/v1/CacheAuthenticationReply.java
@@ -436,6 +452,16 @@ message FragmentRes {
   map<int64, VideoShot> videoShot = 1;
 }
 
+// Source: com/bapis/bilibili/app/viewunite/v1/HistoryMedia.java
+message HistoryMedia {
+  string img = 1;
+  string title = 2;
+  string content = 3;
+  string url = 4;
+  int64 param = 5;
+  MediaCategory category = 6;
+}
+
 // Source: com/bapis/bilibili/app/viewunite/v1/IconData.java
 message IconData {
   string metaJson = 1;
@@ -463,6 +489,21 @@ message LikeConfig {
 // Source: com/bapis/bilibili/app/viewunite/v1/Listen.java
 message Listen {
   bool isNewListen = 1;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/v1/ListenHistoryMediaReply.java
+message ListenHistoryMediaReply {
+  repeated HistoryMedia list = 1;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/v1/ListenHistoryMediaReq.java
+message ListenHistoryMediaReq {
+}
+
+// Source: com/bapis/bilibili/app/viewunite/v1/ListenTab.java
+message ListenTab {
+  int64 tabCategory = 1;
+  string title = 2;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/v1/Material.java
@@ -686,6 +727,7 @@ message RelateLiveCM {
 message RelatesFeedReply {
   repeated com.bapis.bilibili.app.viewunite.common.RelateCard relates = 1;
   com.bapis.bilibili.pagination.Pagination pagination = 2;
+  repeated ListenTab tab = 3;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/v1/RelatesFeedReq.java
@@ -749,6 +791,18 @@ message Rights {
   bool noReprint = 2;
   bool download = 3;
   bool isChargingPay = 4;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/v1/SeasonReply.java
+message SeasonReply {
+  com.bapis.bilibili.app.viewunite.common.ListenSeasons season = 1;
+  int32 favSeason = 2;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/v1/SeasonReq.java
+message SeasonReq {
+  int64 seasonId = 1;
+  map<string, string> extraContent = 2;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/v1/ShowTime.java

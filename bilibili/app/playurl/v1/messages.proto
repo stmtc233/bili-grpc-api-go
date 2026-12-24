@@ -65,6 +65,12 @@ enum ConfType {
   LOSSLESS = 30;
 }
 
+enum DolbyItem_Type {
+  NONE = 0;
+  COMMON = 1;
+  ATMOS = 2;
+}
+
 enum Group {
   UnknownGroup = 0;
   A = 1;
@@ -247,14 +253,8 @@ message Dialog {
 
 // Source: com/bapis/bilibili/app/playurl/v1/DolbyItem.java
 message DolbyItem {
-  Type type = 1;
+  int32 type = 1;
   repeated DashItem audio = 2;
-  enum Type {
-    NONE = 0;
-    COMMON = 1;
-    ATMOS = 2;
-  }
-
 }
 
 // Source: com/bapis/bilibili/app/playurl/v1/Event.java

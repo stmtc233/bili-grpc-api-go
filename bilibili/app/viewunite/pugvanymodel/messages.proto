@@ -3,6 +3,12 @@ syntax = "proto3";
 
 package com.bapis.bilibili.app.viewunite.pugvanymodel;
 
+enum BusinessEntityType {
+  BUSINESS_ENTITY_TYPE_UNSPECIFIED = 0;
+  BUSINESS_ENTITY_TYPE_PERSONAL = 1;
+  BUSINESS_ENTITY_TYPE_ORGANIZATION = 2;
+}
+
 enum EpisodeStatus {
   EPISODE_STATUS_UNSPECIFIED = 0;
   EPISODE_STATUS_TRY_WATCH_WHOLE = 1;
@@ -72,6 +78,27 @@ enum VideoPlayWay {
 // Source: com/bapis/bilibili/app/viewunite/pugvanymodel/AbTest.java
 message AbTest {
   map<string, int32> exp = 1;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/pugvanymodel/BusinessAddress.java
+message BusinessAddress {
+  string provinceName = 1;
+  string cityName = 2;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/pugvanymodel/BusinessInfo.java
+message BusinessInfo {
+  BusinessEntityType entityType = 1;
+  oneof oneof_0 {
+    PersonalBusinessInfo personalInfo = 2;
+    OrganizationBusinessInfo organizationInfo = 3;
+  }
+  enum DataCase {
+    DATA_NOT_SET = 0;
+    PERSONAL_INFO = 2;
+    ORGANIZATION_INFO = 3;
+  }
+
 }
 
 // Source: com/bapis/bilibili/app/viewunite/pugvanymodel/CatalogueInfo.java
@@ -246,6 +273,19 @@ message OperationAreaButton {
   ConsultBubble consultBubble = 5;
 }
 
+// Source: com/bapis/bilibili/app/viewunite/pugvanymodel/OrganizationBusinessInfo.java
+message OrganizationBusinessInfo {
+  string operatorName = 1;
+  repeated string businessLicenseUrls = 2;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/pugvanymodel/PersonalBusinessInfo.java
+message PersonalBusinessInfo {
+  string contactPhone = 1;
+  BusinessAddress businessAddress = 2;
+  string personalStatement = 3;
+}
+
 // Source: com/bapis/bilibili/app/viewunite/pugvanymodel/PostPurchaseInfo.java
 message PostPurchaseInfo {
   string popUpPic = 1;
@@ -385,6 +425,7 @@ message ViewPugvAny {
   FragmentVideoMessage fragmentVideoMessage = 16;
   SeasonAIInfo aiInfo = 17;
   PugvOrderPhoneInfo orderPhoneInfo = 18;
+  BusinessInfo businessInfo = 19;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/pugvanymodel/WaterMark.java

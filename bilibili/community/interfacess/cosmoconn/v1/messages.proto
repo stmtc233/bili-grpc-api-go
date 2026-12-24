@@ -544,6 +544,17 @@ message AdminUpdateTribeeSkinReq {
 message AdminUpdateTribeeSkinRsp {
 }
 
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminWithdrawTribeeMemberTitleReq.java
+message AdminWithdrawTribeeMemberTitleReq {
+  int64 tribeeId = 1;
+  string expectedLatestRecordId = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminWithdrawTribeeMemberTitleRsp.java
+message AdminWithdrawTribeeMemberTitleRsp {
+  TribeeMemberTitleState state = 1;
+}
+
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/ApproveTribeeCreatorCandidatesReq.java
 message ApproveTribeeCreatorCandidatesReq {
   int64 tribeeId = 1;
@@ -825,6 +836,15 @@ message DelTribeeDraftReq {
 message DelTribeeDraftRsp {
 }
 
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/DismissTribeeTodoReq.java
+message DismissTribeeTodoReq {
+  int64 tribeeId = 1;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/DismissTribeeTodoRsp.java
+message DismissTribeeTodoRsp {
+}
+
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/Entity.java
 message Entity {
   EntityType type = 1;
@@ -1070,6 +1090,16 @@ message JoinTribeeCandidatePoolReq {
 message JoinTribeeCandidatePoolRsp {
   string toast = 1;
   com.bapis.bilibili.app.dynamic.v2.GlobalPermissionType permType = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/MarkAnnouncementReadReq.java
+message MarkAnnouncementReadReq {
+  int64 tribeeId = 1;
+  int64 announcementId = 2;
+}
+
+// Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/MarkAnnouncementReadRsp.java
+message MarkAnnouncementReadRsp {
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/MyTribeeProspectsReq.java

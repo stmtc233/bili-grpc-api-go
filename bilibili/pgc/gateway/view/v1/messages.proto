@@ -11,6 +11,7 @@ message PageSectionEpisodesReply {
   repeated com.bapis.bilibili.app.viewunite.common.ViewEpisode episodes = 1;
   com.bapis.bilibili.app.viewunite.pgcanymodel.SectionPagination pagination = 2;
   int32 sectionId = 3;
+  repeated com.bapis.bilibili.app.viewunite.common.ChapterBackground chapterBackgrounds = 4;
 }
 
 // Source: com/bapis/bilibili/pgc/gateway/view/v1/PageSectionEpisodesReq.java
