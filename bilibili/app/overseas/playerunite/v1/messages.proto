@@ -1,0 +1,96 @@
+// Reconstructed from protobuf-lite metadata in the APK.
+syntax = "proto3";
+
+package com.bapis.bilibili.app.overseas.playerunite.v1;
+
+enum VipDiscountType {
+  VIP_DISCOUNT_TYPE_UNSPECIFIED = 0;
+  VIP_DISCOUNT_TYPE_RATE = 1;
+  VIP_DISCOUNT_TYPE_AMOUNT = 2;
+}
+
+enum VipJumpType {
+  VIP_JUMP_TYPE_UNSPECIFIED = 0;
+  VIP_JUMP_TYPE_CASHIER_PAGE = 1;
+  VIP_JUMP_TYPE_CASHIER_HALF_SCREEN = 2;
+  VIP_JUMP_TYPE_ACTIVITY = 3;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/OverseasInfo.java
+message OverseasInfo {
+  OverseasVipInfo vipInfo = 1;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/OverseasVipInfo.java
+message OverseasVipInfo {
+  PayBar payBar = 1;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/PayBar.java
+message PayBar {
+  VipJump jump = 1;
+  PayBarFrequency frequency = 3;
+  int64 placementId = 4;
+  map<string, string> trackParams = 5;
+  oneof oneof_0 {
+    PayBarSimpleStyle simple = 10;
+    PayBarImageStyle image = 11;
+    PayBarMarketingStyle marketing = 12;
+  }
+  enum StyleCase {
+    STYLE_NOT_SET = 0;
+    SIMPLE = 10;
+    IMAGE = 11;
+    MARKETING = 12;
+  }
+
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/PayBarFrequency.java
+message PayBarFrequency {
+  int32 maxTimesPerDay = 1;
+  int64 minIntervalSeconds = 2;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/PayBarImageStyle.java
+message PayBarImageStyle {
+  string image = 1;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/PayBarMarketingStyle.java
+message PayBarMarketingStyle {
+  VipPrice price = 1;
+  VipPrice originalPrice = 2;
+  string tagText = 3;
+  string productName = 4;
+  VipDiscount discount = 5;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/PayBarSimpleStyle.java
+message PayBarSimpleStyle {
+  string title = 1;
+  string subTitle = 2;
+  string buttonText = 3;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/VipDiscount.java
+message VipDiscount {
+  VipDiscountType type = 1;
+  int64 offPercent = 2;
+  VipPrice reduce = 3;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/VipJump.java
+message VipJump {
+  VipJumpType type = 1;
+  string url = 2;
+}
+
+// Source: com/bapis/bilibili/app/overseas/playerunite/v1/VipPrice.java
+message VipPrice {
+  string currency = 1;
+  string amount = 2;
+}
+
+
+option go_package = "github.com/stmtc233/bili-grpc-api-go/bilibili/app/overseas/playerunite/v1";

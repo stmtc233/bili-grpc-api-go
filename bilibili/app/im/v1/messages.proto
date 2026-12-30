@@ -319,6 +319,7 @@ message AppointmentNotifyModule {
   bool disabled = 16;
   NotifyDetailModule detailModule = 17;
   repeated NotifyInteractiveModule interactiveModule = 18;
+  PictureModule bottomPic = 19;
 }
 
 // Source: com/bapis/bilibili/app/im/v1/AppointmentNotifyStat.java
@@ -673,6 +674,7 @@ message GetTotalUnreadReply {
   Unread total = 1;
   bool msgRemind = 2;
   bool hitImGray = 3;
+  bool keepBadgeOnBack = 4;
 }
 
 // Source: com/bapis/bilibili/app/im/v1/GetTotalUnreadReq.java
@@ -971,6 +973,7 @@ message MsgModule {
     InvalidResourceModule invalidResourceModule = 23;
     QOEModule qoeModule = 24;
     AppointmentNotifyModule appointmentNotifyModule = 25;
+    PictureModule notifyPictureModule = 26;
   }
   enum ModuleCase {
     MODULE_NOT_SET = 0;
@@ -999,6 +1002,7 @@ message MsgModule {
     INVALID_RESOURCE_MODULE = 23;
     QOE_MODULE = 24;
     APPOINTMENT_NOTIFY_MODULE = 25;
+    NOTIFY_PICTURE_MODULE = 26;
   }
 
 }

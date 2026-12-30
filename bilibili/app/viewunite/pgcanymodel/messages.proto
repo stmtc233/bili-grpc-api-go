@@ -76,6 +76,7 @@ message OgvData {
   map<string, CacheAuthConfig> cacheAuthConfig = 29;
   map<int32, SectionPagination> sectionPagination = 30;
   com.bapis.bilibili.app.viewunite.common.TranslationInfo translationInfo = 31;
+  PremiereReservation premiereReservation = 32;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/pgcanymodel/OgvSwitch.java
@@ -107,6 +108,14 @@ message PlayStrategy {
   repeated string strategies = 1;
   int32 recommendShowStrategy = 2;
   string autoPlayToast = 3;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/pgcanymodel/PremiereReservation.java
+message PremiereReservation {
+  bool show = 1;
+  int64 startTime = 2;
+  string subtitle = 3;
+  string bgImage = 4;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/pgcanymodel/Publish.java

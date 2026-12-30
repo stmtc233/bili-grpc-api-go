@@ -84,6 +84,7 @@ enum MentionType {
   MENTION_TYPE_LOTTERY = 7;
   MENTION_TYPE_TOY = 8;
   MENTION_TYPE_PREDICT = 9;
+  MENTION_TYPE_MINIAPP = 10;
 }
 
 enum ModuleType {
@@ -890,6 +891,7 @@ message Mention {
   repeated MentionCard cards = 2;
   MentionType mType = 3;
   MentionCM cm = 4;
+  string tabName = 5;
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/MentionBase.java
@@ -912,6 +914,9 @@ message MentionCard {
     VideoLottery lottery = 8;
     Toy toy = 9;
     VideoPredict predict = 10;
+    MiniappCard miniappCard = 11;
+    MiniappVideoCard miniappVideoCard = 12;
+    MiniappNovelCard miniappNovelCard = 13;
   }
   enum DataCase {
     DATA_NOT_SET = 0;
@@ -924,6 +929,9 @@ message MentionCard {
     LOTTERY = 8;
     TOY = 9;
     PREDICT = 10;
+    MINIAPP_CARD = 11;
+    MINIAPP_VIDEO_CARD = 12;
+    MINIAPP_NOVEL_CARD = 13;
   }
 
 }
@@ -988,6 +996,53 @@ message Mine {
   double amount = 1;
   int32 rank = 2;
   string msg = 3;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/MiniappCard.java
+message MiniappCard {
+  string iconUrl = 1;
+  string appName = 2;
+  string description = 3;
+  string buttonLabel = 4;
+  string jumpUrl = 5;
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/MiniappNovelCard.java
+message MiniappNovelCard {
+  string coverUrl = 1;
+  string title = 2;
+  string appName = 3;
+  CompletionStatus completionStatus = 4;
+  string bookType = 5;
+  string buttonLabel = 6;
+  string jumpUrl = 7;
+  enum CompletionStatus {
+    COMPLETION_STATUS_UNSPECIFIED = 0;
+    COMPLETION_STATUS_ONGOING = 1;
+    COMPLETION_STATUS_COMPLETED = 2;
+  }
+
+}
+
+// Source: com/bapis/bilibili/app/viewunite/common/MiniappVideoCard.java
+message MiniappVideoCard {
+  VideoType videoType = 1;
+  string coverUrl = 2;
+  string title = 3;
+  string appName = 4;
+  string buttonLabel = 5;
+  string jumpUrl = 6;
+  int32 episodeCount = 7;
+  repeated string styles = 8;
+  string category = 9;
+  string area = 10;
+  repeated string genres = 11;
+  enum VideoType {
+    VIDEO_TYPE_UNSPECIFIED = 0;
+    VIDEO_TYPE_SHORT_DRAMA = 1;
+    VIDEO_TYPE_YOUKU = 2;
+  }
+
 }
 
 // Source: com/bapis/bilibili/app/viewunite/common/Module.java

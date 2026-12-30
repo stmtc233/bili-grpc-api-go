@@ -72,6 +72,24 @@ message MissionTagListResp {
   repeated SubmissionMissionTag list = 1;
 }
 
+// Source: com/bapis/bilibili/app/overseas/app/v1/ReportAwakenRequest.java
+message ReportAwakenRequest {
+  Source source = 1;
+  string originData = 2;
+  enum Source {
+    SOURCE_UNSPECIFIED = 0;
+    SOURCE_H5AWAKEN = 1;
+    SOURCE_AF_UDL = 2;
+    SOURCE_AF_GCD = 3;
+  }
+
+}
+
+// Source: com/bapis/bilibili/app/overseas/app/v1/ReportAwakenResponse.java
+message ReportAwakenResponse {
+  string deeplink = 1;
+}
+
 // Source: com/bapis/bilibili/app/overseas/app/v1/ReportBannerEventReq.java
 message ReportBannerEventReq {
   string bannerId = 1;

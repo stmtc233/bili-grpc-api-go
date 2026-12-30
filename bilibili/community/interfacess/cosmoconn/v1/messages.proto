@@ -280,6 +280,7 @@ message AdminCreateTribeeCategoryReq {
   string name = 2;
   bool allowOutsiderPub = 3;
   bool hiddenInFeed = 4;
+  string entryGuide = 5;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminCreateTribeeCategoryRsp.java
@@ -488,6 +489,7 @@ message AdminTribeeAuditSnapshot {
   string categoryName = 5;
   bool categoryAllowOutsiderPub = 6;
   bool categoryHiddenInFeed = 7;
+  string categoryEntryGuide = 9;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminUpdateTribeeAdminReq.java
@@ -509,6 +511,8 @@ message AdminUpdateTribeeCategoryReq {
   string name = 3;
   bool allowOutsiderPub = 4;
   bool hiddenInFeed = 5;
+  string entryGuide = 6;
+  bool entryGuideSet = 7;
 }
 
 // Source: com/bapis/bilibili/community/interfacess/cosmoconn/v1/AdminUpdateTribeeCategoryRsp.java
